@@ -35,7 +35,7 @@ void    set_int(DynamicArray *arr, int index, int nb);
 void    set_string(DynamicArray *arr, int index, const char *str);
 int     remove_at(DynamicArray *arr, int index);
 void    pop(DynamicArray *arr);
-size_t  clear(DynamicArray *arr)
+size_t  clear(DynamicArray *arr);
 
 
 void    get(DynamicArray *arr, int index);
