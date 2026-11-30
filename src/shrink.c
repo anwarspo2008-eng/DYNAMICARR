@@ -1,10 +1,14 @@
 #include <stdlib.h>
-#include <dynarray.h>
+#include "dynarray.h"
 
-int shrink(DynamicArray *arr){
+int shrink(DynamicArray *arr) {
+    if (arr == NULL) {
+        return 0;
+    }
+
     int old_capacity = arr->capacity;
 
-    if (arr->size == arr->capacity){
+    if (arr->size == arr->capacity) {
         return 0;
     }
 
@@ -15,15 +19,15 @@ int shrink(DynamicArray *arr){
         return old_capacity;
     }
 
-    if (arr -> capacity > arr -> size){
-        Item *temp = realloc(arr -> data , arr ->size * sizeof(Item));
-        if (!temp){
+    if (arr->capacity > arr->size) {
+        Item *temp = realloc(arr->data, arr->size * sizeof(Item));
+        if (!temp) {
             return 0;
         }
-        else{
-            arr -> data = temp;
-            arr ->capacity = arr-> size;
-            return old_capacity - arr->capacity;
-        }    
+        arr->data = temp;
+        arr->capacity = arr->size;
+        return old_capacity - arr->capacity;
     }
+
+    return 0;
 }

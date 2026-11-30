@@ -11,3 +11,7 @@
 
 
 .vscode/
+
+tracking/
+src/main.c
+*.exe
