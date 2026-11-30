@@ -1,6 +1,8 @@
 #ifndef DYNARRAY_H
 #define DYNARRAY_H
 
+#include <stddef.h>
+
 typedef enum {
     TYPE_INT,
     TYPE_STRING
@@ -9,7 +11,7 @@ typedef enum {
 typedef struct {
     DataType type;
     union {
-        int   i;
+        int i;
         char *s;
     } value;
 } Item;
@@ -20,17 +22,29 @@ typedef struct {
     int capacity;
 } DynamicArray;
 
-// Core
-void create_array(DynamicArray *arr, int initial_capacity);
-void delete_array(DynamicArray *arr);
+void    create_array(DynamicArray *arr, int initial_capacity);
+void    delete_array(DynamicArray *arr);
+int     shrink(DynamicArray *arr);
 
-// Add
-void add_int(DynamicArray *arr, int num);
-void add_string(DynamicArray *arr, const char *str);
-void add_int_at(DynamicArray *arr, int index, int num);
-void add_string_at(DynamicArray *arr, int index, const char *str);
+void    add_int(DynamicArray *arr, int num);
+void    add_string(DynamicArray *arr, const char *str);
+void    add_int_at(DynamicArray *arr, int index, int num);
+void    add_string_at(DynamicArray *arr, int index, const char *str);
 
-// Utils
-void print_array(DynamicArray *arr);
+void    set_int(DynamicArray *arr, int index, int nb);
+void    set_string(DynamicArray *arr, int index, const char *str);
+int     remove_at(DynamicArray *arr, int index);
+void    pop(DynamicArray *arr);
+size_t  clear(DynamicArray *arr)
+
+
+void    get(DynamicArray *arr, int index);
+int     indexof_int(DynamicArray *arr, int nb);
+int     indexof_string(DynamicArray *arr, const char *str);
+int     is_empty(DynamicArray *arr);
+void    print_array(DynamicArray *arr);
+
+
+
 
 #endif
