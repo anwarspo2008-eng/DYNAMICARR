@@ -17,13 +17,11 @@ dynamic/
 
 ## Build & Usage
 
-Compile your program with the library using GCC:
+mingw32-make          # Compiles src/*.c into bin/app.exe
+mingw32-make run      # Builds (if needed) and runs bin/app.exe
+mingw32-make clean    # Removes the bin/ directory
+mingw32-make rebuild  # Cleans and rebuilds from scratch
 
-```bash
-gcc -Wall -Wextra -Iinclude main.c src/*.c -o app.exe
-```
-
----
 
 ## Function Reference & Roadmap
 
