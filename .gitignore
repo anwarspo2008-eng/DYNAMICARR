@@ -1,7 +1,8 @@
+# Compiled binaries
 *.exe
 *.out
 
-
+# Object files and libraries
 *.o
 *.obj
 *.a
@@ -9,10 +10,15 @@
 *.dll
 *.so
 
-
-.vscode/
-
-tracking/
-src/main.c
-*.exe
+# Build directories
 bin/
+build/
+lib/
+
+# Test output files
+data.bin
+data.json
+
+# IDE and local files
+.vscode/
+tracking/
