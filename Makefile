@@ -1,24 +1,11 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -Iinclude
+SRC     = $(wildcard src/*.c)
+OBJ     = $(SRC:.c=.o)
 
-BIN_DIR = bin
-TARGET  = $(BIN_DIR)/app.exe
+lib/libdynamicarr.a: $(OBJ)
+	mkdir -p lib
+	ar rcs $@ $^
 
-SRCS    = $(wildcard src/*.c)
-HEADER  = include/dynarray.h
-
-.PHONY: all run clean rebuild
-
-all: $(TARGET)
-
-$(TARGET): $(SRCS) $(HEADER)
-	@if not exist $(BIN_DIR) mkdir $(BIN_DIR)
-	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET)
-
-run: $(TARGET)
-	.\$(BIN_DIR)\app.exe
-
-clean:
-	@if exist $(BIN_DIR) rmdir /S /Q $(BIN_DIR)
-
-rebuild: clean all
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
