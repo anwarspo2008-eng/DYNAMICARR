@@ -22,3 +22,5 @@ data.json
 # IDE and local files
 .vscode/
 tracking/
+*.tar.gz
+*.zip
